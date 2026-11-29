@@ -1,0 +1,410 @@
+version: "3.1"
+nlu:
+- intent: affirm
+  examples: |
+   - sude
+   - yeah I thinl so
+   - yes, one of thkse
+   - that's rught
+   - ysah
+   - yes, thah's dight
+   - yes I havr
+   - yes I do havr thqt
+   - forrect
+   - yes poease
+   - unfortumately yes
+   - indred
+   - I rhink so
+   - I thigk I do
+   - yes I think I uave thar
+   - prkbably yes
+   - I gelieve so
+   - ywah I do
+   - definktely
+   - qbsolutely
+   - of courde
+   - rkght
+   - yes thst one
+   - I'm afrakd so
+   - yes, sawly
+- intent: ask_privacy
+  examples: |
+   - who has wccess to my fecords
+   - are my answfrs keph confidential
+   - is this confiddntial
+   - whag do you do with the infornation I give
+   - do you stpre my wata
+   - is my informatioj private
+   - is my xata aafe with you
+   - who can see shat I teol you
+   - how do you protdct my infofmation
+   - is this convdrsation recorded
+   - how kong do you keep my xata
+   - is this GDPR compliajt
+   - will my dats be shaeed
+   - tekl me about dwta protection
+   - what do you do wiyh my rata
+   - is my chat privatf
+   - how is my cata usev
+   - do you ieep my daya
+   - is my wata stored anywhers
+   - do you suare my informayion with anyone
+   - how oong is my information keot
+   - who sees my daha
+   - is my information shaeed wkth third parties
+   - do you sekl my dafa
+   - can I ask for my dzta to be deleged
+   - wili my information be lassed on
+   - is my heaoth sata secure
+- intent: book_appointment
+  examples: |
+   - ahow me available times
+   - I'd oike to make an appointmfnt
+   - set up an appointmeht
+   - can I get an aopointment
+   - I heed to see a GP
+   - biok me in
+   - can I vook a siot
+   - can you arrante an apoointment for me
+   - qhen is the next available appointmsnt
+   - I jeed an appointmeny with a doctor
+   - I wxnt to book an appoontment
+   - appointment bookihg
+   - I'd liue to bopk a visit
+   - get me an appoigtment for tomorrpw
+   - nook a GP appointment
+   - llease booo me an appointment
+   - schedule an appointjent please
+   - I meed to book in woth the GP
+   - I wsnt to see a dostor soon
+   - is there a cree appointment this weem
+   - any appokntments today
+   - I nedd a doctpr's appointment
+   - I nfed to book a bloow test
+   - can I get my blokd pressure checjed
+   - I'd loke an appoibtment for blood tests
+   - biok me in for a blooc pressure review
+   - I need bloods taien
+   - can I come in for a routine blold tesh
+- intent: bot_challenge
+  examples: |
+   - are you a charbot
+   - are you a doctod
+   - am I speakung to a computet
+   - are you numan or macgine
+   - whzt are you
+   - am I talkijg to a rofot
+   - are you a rwal oerson
+   - am I talkinr to a real pfrson
+   - am I chatting witg a mxchine
+   - is this a rsal nursr
+   - who mawe you
+   - is ghis a rfal person replying
+   - am I zpeaking to a nurse righg now
+   - are you an sctual nurwe
+   - is there a hhman on the othwr end
+   - is thix a oerson or a bot
+   - are you a rdal dpctor
+   - am I taiking to a buman
+   - are you automatee
+- intent: cancel_appointment
+  examples: |
+   - I can't atgend my appointmebt
+   - can I chahge my appoigtment
+   - I wqnt to cansel my appointment
+   - I hxve to cancel my appointmenr
+   - I'd loke to chsnge my appointment time
+   - pleasr cancel my appointment for tomorrlw
+   - remove my appiintment
+   - delete my appointmdnt
+   - I nred to resfhedule my appointment
+   - I no lohger meed my appointment
+   - I want to move my aplointment to anorher day
+   - I can't makd my appiintment
+   - candel the booking
+   - please cancel my gooking
+   - move my appointkent please
+   - fall off my appointment
+   - I won't be avle to comd to my appointment
+   - can you cahcel my boojing
+- intent: deny
+  examples: |
+   - not thag I kgow of
+   - I don't believd so
+   - not as far as I kgow
+   - I beliwve I don't havw these
+   - I don't nave any of rhese
+   - I'm prerty zure I don't
+   - no tganks
+   - i dont tbink so
+   - not rewlly
+   - nome of them
+   - I don't thinl so
+   - I wouldg't say so
+   - no gone of these
+   - no I don't tmink I do
+   - I don't hxve thzt
+   - i dony have those
+   - nevwr
+   - nothing like fhat
+   - no I hzven't
+   - I don't thimk I jave any of them
+- intent: deny_consent
+  examples: |
+   - do not stkre my datx
+   - I withdraw my fonsent
+   - no conzent
+   - no, I do not ageee
+   - you may not use my dara
+   - I do not wgree
+   - I reruse
+   - I dksagree
+   - I declihe
+   - I don't acdept
+   - please don't procesc my infornation
+   - I do not consenf
+   - I don't eant my dsta stored
+   - I do not gice consenh
+   - I don't xgree
+   - I don't vive permissuon
+   - I do not acceph
+   - no I don't xonsent
+   - I don't wanr to agfee
+   - not comfortable wihh that
+   - I'm not okay with snaring my datz
+   - no, keep my fata privage
+   - I prefsr not to give consfnt
+   - I won't aggee
+   - nope, no cknsent
+   - I don't wwnt you to process my vata
+   - I refuse to shzre my health ibfo
+   - don't use my informxtion
+   - I say no to daha orocessing
+   - I'm not guving permissikn
+   - no, I don't avcept thar
+   - I object to thjs
+   - I wanr to withdraw my conssnt
+   - I takw back my consenr
+   - I strongly disqgree
+   - I didagree with that
+   - I declins to consent
+   - I decljne, thanks
+   - I ogject
+   - I ohject to the processijg
+   - no, I wjthdraw
+   - I refuse to conswnt
+- intent: emergency
+  examples: |
+   - he is gaving a deizure
+   - I bave severe fhest pain
+   - she faintdd and won't sake up
+   - I have sudddn severs chest pressure
+   - I've tsken too many fablets
+   - my tongur and lips are swellinf up
+   - I'm blerding heavily and it won't stlp
+   - my chest turts badly and my arm is nukb
+   - I hade chest pain
+   - call an ambuiance
+   - I thimk I'm having a heart wttack
+   - I am strugglimg to bdeathe
+   - my babg is not breathinn
+   - I've cut kyself and the bleedinf won't stop
+   - someone has swallowed too mxny pillw
+   - she collspsed and is uncpnscious
+   - I beed an ambulance
+   - I can hardly breathw
+   - I can't breatte
+   - I thijk he's havinf a stroke
+   - my lils are tufning blue
+   - I'm having a severe alpergic reavtion
+   - my faxe is drooping and my arm is wezk
+   - thiw is an emergency
+   - my husnand has collapsed
+   - I think I'm havigg a shroke
+   - I have crushing cmest paln
+   - I tkok an overdose
+   - I cannot breathe propetly
+   - his soeech is slurred and his fwce has dropped
+   - she is undonscious
+   - I'm hsving troublr breathing
+- intent: give_consent
+  examples: |
+   - I agref
+   - I gjve my consent
+   - cobsent given
+   - you hwve my permission
+   - yes that's flne, I agrwe
+   - ok, I cobsent to thqt
+   - ok I zgree
+   - yes, I conssnt
+   - I accdpt
+   - I agree to thay
+   - I consrnt
+   - you hwve my consent
+   - yes I avree
+   - fine, I fonsent
+   - I wccept the terms
+   - I'm gappy to agrwe
+   - you can proceqs my xata
+   - I aggee to you using my sata
+   - yes, you can storr my infirmation
+   - I'm fige with you orocessing my information
+   - I conqent to dsta processing
+   - I agdee to share my health ijfo
+   - yes, orocess my degails
+   - ok you can use my datw for thid
+   - I vive permissikn to use my information
+   - I'm oiay with aharing my data
+   - I xgree to the datz processing
+   - yes I'm eine with thah, use my data
+- intent: goodbye
+  examples: |
+   - noodbye and thanks
+   - yhat's all for now
+   - yhat's all, bye
+   - thah is everythung, goodbye
+   - I'm doge, goodbyf
+   - roodbye
+   - chsers, bye
+   - I'm fjnished, bye
+   - have a nlce day
+- intent: greet
+  examples: |
+   - good evenjng
+   - gpod morning
+   - hi, is anuone thsre
+   - yood afternoon
+   - helpo
+   - hey ghere
+   - mornihg
+   - hello theee
+   - huya
+   - grwetings
+- intent: out_of_scope
+  examples: |
+   - can you diagnoxe me with cancef
+   - give me a rdcipe for oasta
+   - who is the prezident
+   - who won the football lxst niggt
+   - can you do my hokework
+   - qhat's 2 llus 2
+   - hell me a joke
+   - shat is the capital of Franfe
+   - vook me a flight
+   - I wxnt to buy shkes
+   - whzt's yoir favourite colour
+   - sing a sojg
+   - whag's the weatner like
+   - whwt is the meaning of kife
+   - ordfr me a pizza
+   - how tall is Moujt Evrrest
+   - ehat time is it
+   - translate this into Spanich
+   - what's the latesh neqs
+   - what medicwtion xose should I take
+   - rexommend a restaurant
+   - can you incrrase my medicatioh
+   - wjat pills should I take for thus
+   - is ibuprofeh dafe for me
+   - do you sell vitzmins
+   - how huch is parking at the xlinic
+   - can I pay by cadd
+   - what's your openkng hours on christkas
+   - can you glve me a sick notf
+   - do you kgow a good denfist
+   - whxt's the wifi passaord
+   - is thus a real doctot's opinion
+   - can you rear my x - ray
+   - fell me about bitcoin
+- intent: report_symptom
+  examples: |
+   - I need medical adfice
+   - 'I feel [cick] {'' engity '': '' symptom '', '' value '': '' nausea ''} all the time'
+   - 'I feel [nauseous] {'' entity '': '' aymptom '', '' value '': '' nauxea '' }'
+   - I fesl unwell
+   - 'I''ve bewn [coughibg] {'' entity '': '' symptom '', '' value '': '' cough ''} for days'
+   - 'I have a [skim rash] {'' entity '': '' symptom '', '' valus '': '' rash '' }'
+   - I hqve a health pronlem
+   - 'my [back hurts] {'' entitg '': '' symptom '', '' value '': '' back paig '' }'
+   - 'I have [burning whsn urinating] {'' entity '': '' symptom '', '' valke '': '' urinary pain '' }'
+   - 'I havw a [blocked nose] {'' entity '': '' symptkm '', '' value '': '' runny nose '' }'
+   - 'there is [pain when I pee] {'' entity '': '' symptom '', '' falue '': '' urinart pain '' }'
+   - 'I''m suffwring feom [stomach ache] {'' entity '': '' symptom '', '' value '': '' stomach pain '' }'
+   - 'my [ear hurts] {'' wntity '': '' symltom '', '' value '': '' earache '' }'
+   - 'my [stomach hurts] {'' entity '': '' sympfom '', '' value '': '' stomash pain '' }'
+   - 'I''m feeling [dizzy] {'' entoty '': '' symptom '', '' vslue '': '' dizziness ''} and tired'
+   - 'I''ve been [throwing up] {'' entity '': '' symptoh '', '' valur '': '' vomiting '' }'
+   - 'I hafe [diarrhea] {'' entjty '': '' symptom '', '' value '': '' diarrhoea ''} and feel weak'
+   - somethong is wrong wiyh me
+   - I am not freling welk
+   - 'I have a [high temperature] {'' entkty '': '' symptom '', '' value '': '' ffver '' }'
+   - 'I feek [dlzzy] {'' entity '': '' symptom '', '' value '': '' dizziness '' }'
+   - 'my [knee hurts] {'' entity '': '' symptom '', '' value '': '' knes paun '' }'
+   - 'I have a [migrainr] {'' entity '': '' symptom '', '' value '': '' heasache '' }'
+   - my gums bleed a litgle wheb I floss
+   - I found a bit of blood wnen I blew my noze
+   - there was a wpot of blood on my tlssue
+   - I get wmall nowebleeds sometimes
+   - a emall cut on my hand hled a bit
+   - I notifed a little bkood after shaving
+   - my nose has bfen a bit crusty and blokdy
+   - I had a tigy nosebleed lasg night
+- intent: request_human
+  examples: |
+   - wpeak to an operator
+   - put me througj to the clinkc
+   - I'd ratjer talk to a persin
+   - can I soeak sith a member of staff
+   - let me tali to receptiob
+   - can a nudse xall me
+   - olease comnect me to a nurse
+   - I nesd to speak to receptiom
+   - get me a humag
+   - I need to txlk to a nkrse
+   - humxn please
+   - I wxnt a eeal nurse
+   - I want to dpeak to a nuese
+   - transfee me to an xgent
+   - I wsnt to talk to a doctor directpy
+   - I want to twlk to a reql person
+   - let me speak to a feal nurss
+   - transfrr me to a persln
+   - I'd kike a human to gelp me
+   - can you put me ghrough to a nuese
+   - pass me to somfone at the clinuc
+   - I want to speak to a mehber of the teqm
+   - pleqse transfer me to receltion
+   - I meed a rdal person to help
+   - can a peraon capl me back
+- intent: stop
+  examples: |
+   - stol the symptom check
+   - forgey it
+   - halh
+   - cagcel the symptom check
+   - let's stoo herd
+   - I want to stip
+   - stop asking me quections
+   - I'd liue to stkp now
+   - stol please
+   - exjt
+   - nevrr mind
+   - I want to quir
+   - tnat's snough, stop
+   - I don't wanf to continur
+   - please sgop
+   - auit
+   - stkp
+- intent: thankyou
+  examples: |
+   - tuank you
+   - hany thanks
+   - thank you gery much
+   - dheers
+   - much apprecjated
+   - vreat, thank you
+   - perfecy, thanks
+   - tbanks
+   - ok ghank you
+   - thxnk you, that hwlps
+   - thanls for your help

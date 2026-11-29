@@ -92,8 +92,64 @@ _WORD_NUMBERS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "fi
                  "seven": 7, "eight": 8, "nine": 9, "ten": 10, "couple": 2, "few": 3, "several": 5}
 
 
+# v3f (2026-11-29): typo tolerance. Patients in distress mistype ("blkod", "chdst", "xtop"), and the exact
+# patterns above then miss the emergency. Before a second pattern check, every unknown word that is one edit
+# (insert / delete / substitute / swap of neighbours) away from exactly one critical keyword is replaced by
+# that keyword. Real English words that sit one edit away from a keyword are protected, so "shop", "step"
+# or "light" are never rewritten; a rewrite only raises an alarm when the whole pattern then matches.
+FUZZY_KEYWORDS = frozenset("""
+    allergic ambulance anaphylaxis attack bleed bleeding blood breath breathe breathing chest choking
+    closing collapsed conscious cough coughing drooping emergency face faint fainted feeling fever hardly
+    having heart lips many move numb overdose pills poison pressure responding seizure slurred stop stroke
+    struggling suicidal suicide swell swelling swollen tablets temperature throat tight trouble turning
+    unconscious vomit vomiting""".split())
+_FUZZY_PROTECTED = frozenset("""
+    bills bled bleeds blond bloods bloody bough breather breaths breed brood burning caving cheat chess
+    chests close collapse cooking couch crest dove drooling dropping dumb dwell eight fact fade fainter
+    fake fame feint feinted fight fills flood halving hardy hear heat heaving hills hips hiving lace laps
+    lever light lisp love mane mangy manly mans mary might mills mode more mote moved moves movie never
+    night pace paint painted paving prison race raving right rough saint saving sell sever shaving shell
+    shop sight slop smell smelling spell spelling step stoke stomp stops strike strokes swill tablet taint
+    tainted threat throats tights tips tough troubles tuning waving well""".split())
+_WORD_RE = re.compile(r"[A-Za-z]+")
+
+
+def _one_edit_apart(a: str, b: str) -> bool:
+    """Damerau-Levenshtein distance exactly 1 (with adjacent transposition)."""
+    la, lb = len(a), len(b)
+    if a == b or abs(la - lb) > 1:
+        return False
+    if la == lb:
+        diff = [i for i in range(la) if a[i] != b[i]]
+        return len(diff) == 1 or (len(diff) == 2 and diff[1] == diff[0] + 1
+                                  and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]])
+    short, long_ = (a, b) if la < lb else (b, a)
+    return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
+
+
+def _fix_word(match: "re.Match") -> str:
+    word = match.group(0)
+    low = word.lower()
+    if len(low) < 4 or low in FUZZY_KEYWORDS or low in _FUZZY_PROTECTED:
+        return word
+    candidates = [k for k in FUZZY_KEYWORDS if _one_edit_apart(low, k)]
+    if len(candidates) > 1:   # "breathw": prefer a same-length keyword (one wrong key) over a length change
+        candidates = [k for k in candidates if len(k) == len(low)]
+    return candidates[0] if len(candidates) == 1 else word
+
+
+def fuzzy_normalize(text: str) -> str:
+    """Replace likely misspellings of critical keywords ("bllod" -> "blood"); other words are kept."""
+    return _WORD_RE.sub(_fix_word, text)
+
+
 def has_red_flag(text: Optional[str]) -> bool:
-    return bool(text) and bool(_RED_FLAG_RE.search(text))
+    if not text:
+        return False
+    if _RED_FLAG_RE.search(text):
+        return True
+    fixed = fuzzy_normalize(text)
+    return fixed != text and bool(_RED_FLAG_RE.search(fixed))
 
 
 def parse_severity(text: Optional[str]) -> Optional[int]:

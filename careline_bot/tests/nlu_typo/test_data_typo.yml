@@ -1,0 +1,127 @@
+version: "3.1"
+nlu:
+- intent: affirm
+  examples: |
+   - 'yes'
+   - that's correvt
+   - I do
+- intent: ask_privacy
+  examples: |
+   - where is my daga sfored
+   - do you shard my detaios with anyone
+   - ahat happend to my health information
+   - can I delste my daga
+   - what is yokr privacy pokicy
+- intent: book_appointment
+  examples: |
+   - I waht to schedule a visot
+   - can I comr in and see slmeone
+   - make a hooking
+   - book an apppintment
+   - can I see a dochor
+- intent: bot_challenge
+  examples: |
+   - is fhis automated
+   - are you a hhman
+   - is yhis a bot or a persin
+- intent: cancel_appointment
+  examples: |
+   - reschedule my bookkng
+   - I need to czncel
+   - I need to cmange my boiking
+   - cancel my appointmfnt
+- intent: deny
+  examples: |
+   - no, noje
+   - no nlthing like that
+   - no, I hagen't got any of thlse
+   - nole
+   - nome of those
+   - i believe i donh gave these
+- intent: deny_consent
+  examples: |
+   - I won't glve consenr
+   - no I don't agrfe to hhat
+   - I don't cinsent
+   - I'm not agreeinf to thqt
+   - I'd rather not sgare my dats
+- intent: emergency
+  examples: |
+   - there is a lot of blkod and it will not xtop
+   - I am couhhing up a lot of bllod
+   - my thfoat is swellinn and I can't swallow
+   - he's chokibg and can't breatte
+   - I can't mpve one side of my bodh
+   - he is not brwathing
+   - I feel likr I'm going to pass out and my chest is tught
+   - my chdst feels tight and it hugts
+- intent: give_consent
+  examples: |
+   - yes you can use my informafion
+   - aggeed
+   - I agrde to the processung
+   - I givw permission
+- intent: goodbye
+  examples: |
+   - see you lateg
+   - ok bye
+   - talk to you lqter
+- intent: greet
+  examples: |
+   - hi therd
+   - goov day
+   - hsllo, I need come help
+   - heklo CareLine
+- intent: inform
+  examples: |
+   - '[2 days](duration)'
+   - for [5 days](duration) now
+   - maybe [8](severity) out of 10
+   - almost [a month](duration)
+   - it's a [3](severity)
+   - I would say [4](severity)
+- intent: inform_booking_ref
+  examples: |
+   - booking ref [APT-XY12Z9](booking_ref)
+- intent: out_of_scope
+  examples: |
+   - qrite me a prescription
+   - play sone music
+   - how mucy does the clinic clst
+   - tell me about the stocl msrket
+   - can you prescribe antibioticz
+   - do you likd cats
+- intent: report_symptom
+  examples: |
+   - can you chfck my symotoms
+   - I woke up with a [sore throat](symptom)
+   - my child has a [fever](symptom)
+   - I want to checm my aymptoms
+   - I nesd a syjptom check
+   - symptom checkfr please
+   - I think I have a [cold](symptom)
+   - 'my [throah is sore] {'' entity '': '' symptom '', '' value '': '' soge throat '' }'
+   - I've got [earache](symptom)
+   - I've got a [headache](symptom)
+   - I've got really bad [back pain](symptom)
+- intent: request_human
+  examples: |
+   - can I yalk to a humsn
+   - I wqnt to talk to soheone
+   - conbect me to a perqon
+   - let me soeak to a real prrson
+- intent: select_slot
+  examples: |
+   - option [1](slot_id)
+   - I'll take slot [3](slot_id)
+- intent: stop
+  examples: |
+   - let's not contlnue
+   - I chajged my mind, ctop
+   - aboft
+   - end thjs
+- intent: thankyou
+  examples: |
+   - fhanks a lot
+   - fhat's helpful, thsnks
+   - fhanks so much
