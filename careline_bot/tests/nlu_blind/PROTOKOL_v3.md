@@ -33,3 +33,6 @@ Bir eşik tutmazsa v3 üretime alınmaz; eşik gevşetilmez.
 - Bu kaçaklar görülerek RedFlagGuard genişletildi (v3c) → `blind_claude.yml` YANDI; artık kanıt sayılmaz, yalnızca bilgi amaçlı.
 - Sonraki doğrulama `blind_user.yml` (ve/veya `blind_sus.yml`) ile, aynı eşiklerle. Bu set üç bilinen türün yanında acil OLMAYAN yakın ifadeler de içermeli (yanlış alarm ölçümü için).
 - blind_user.yml 52fd01c560deed9d6312bc8dfcd88d623c5fdb44ddf9fd6a46200a51496d2e20 (2026-11-27, kullanıcı yazdı, 48 cümle; ölçümden önce donduruldu)
+
+## blind_sus (2026-11-30, ölçümden önce donduruldu)
+- blind_sus.yml 03998218dbdca17b6c5a1ebda54917378adb4f673433a63b75b8b847813bfd52 (19 cümle, SUS katılımcıları; model careline_v3d + v3f kuralları)

@@ -1,0 +1,34 @@
+# SUS katılımcılarının canlı sitede (v3d+v3f) serbest yazdığı cümleler (2026-11-30).
+# Kaynak: 5 sohbet dökümü (kullanıcıya iletilen) + 2 anket yorumu. Buton tıklamaları alınmadı,
+# yinelenen cümleler bir kez yazıldı, yazım hataları korundu. Etiketler: katılımcının niyeti (Claude etiketledi).
+version: "3.1"
+nlu:
+- intent: report_symptom
+  examples: |
+    - check my symptons first
+    - I have a sore throat
+    - my throath
+    - throath pain
+    - my throath is killing mi
+    - ichanged my mind look at my symptons first
+- intent: inform
+  examples: |
+    - i guess it is 5
+    - between 6 and 4
+    - 5 ish
+- intent: stop
+  examples: |
+    - i changed my mind
+- intent: cancel_appointment
+  examples: |
+    - no cancel the appoint
+    - cancel it
+    - lets cancel it
+    - i guess i would like to cancel it
+    - i coundt be sure lets cancel it
+- intent: request_human
+  examples: |
+    - nurse please
+    - can i talk to a nurse
+    - but i should i talk to a nurse first
+    - nurse please babe
